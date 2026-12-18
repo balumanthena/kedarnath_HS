@@ -1,32 +1,51 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ScrollSunflower } from "./ScrollSunflower";
+import { GhaniStageRail, type GhaniStageItem } from "./GhaniStageRail";
+import { IngredientWipeImage } from "./IngredientWipeImage";
 
-const PROCESS_STAGES = [
+const PROCESS_STAGES: readonly GhaniStageItem[] = [
   {
     step: "01",
+    roman: "I",
     title: "Ingredient Selection",
     description:
       "Mature oilseeds and kernels—including groundnut, sesame, sunflower, and coconut—are cleaned and sorted before pressing.",
+    image: "/images/Rustic Seed Bowl Still Life.png",
+    alt: "Sorted oilseeds including groundnuts, sesame, sunflower, and mustard in wooden bowls",
   },
   {
     step: "02",
+    roman: "II",
     title: "Cold-Press Extraction",
     description:
       "Pressed slowly in a rotary cold-press fitted with a wooden pestle, avoiding harsh high-temperature refining.",
+    image: "/images/kedarnath-ghani-campaign.webp",
+    alt: "Traditional wooden Lakdi Ghani extracting golden oil into a glass bowl",
   },
   {
     step: "03",
+    roman: "III",
     title: "Filtration & Preparation",
     description:
       "Freshly pressed oil is allowed to settle naturally and filtered cleanly to preserve its golden clarity and natural aroma.",
+    image: "/images/Golden Oil Pour with Peanuts and Sunflower.png",
+    alt: "Filtered golden cold-pressed oil pouring into a clear glass bowl",
   },
   {
     step: "04",
+    roman: "IV",
     title: "Bottling & Packaging",
     description:
       "Packed in glass bottles for oils and airtight jars or resealable pouches for dry fruits and pantry staples.",
+    image: "/images/kedarnath-hero-poster.jpg",
+    alt: "Kedarnath HS glass oil bottles, dry-fruit jars, and sealed pouches",
   },
+] as const;
+
+const PRESSING_DETAILS = [
+  { label: "Method", value: "Rotary wooden-pestle press" },
+  { label: "Clarification", value: "Natural settling & clean filtration" },
+  { label: "Origin", value: "Karimnagar, Telangana" },
 ] as const;
 
 const SOURCING_NOTES = [
@@ -34,15 +53,22 @@ const SOURCING_NOTES = [
     title: "Clean Oilseeds",
     description:
       "Groundnuts, white and black sesame seeds, sunflower seeds, mustard, and flaxseeds are inspected for maturity and cleanliness before pressing.",
-    image: "/images/Rustic Seed Bowl Still Life.png",
-    alt: "Assorted oilseeds including sunflower seeds, sesame, mustard, and groundnuts in wooden bowls",
+    primarySrc: "/images/Rustic Seed Bowl Still Life.png",
+    primaryAlt:
+      "Assorted oilseeds including sunflower seeds, sesame, mustard, and groundnuts in wooden bowls",
+    alternateSrc: "/images/Golden Oil Pour with Peanuts and Sunflower.png",
+    alternateAlt:
+      "Golden cold-pressed oil pouring into a clear glass bowl with raw peanuts",
   },
   {
     title: "Handpicked Dry Fruits",
     description:
       "Whole almonds, cashews, walnuts, and pistachios are selected for size, natural crunch, and clean appearance before sealing in glass jars.",
-    image: "/images/Rustic Nut Quartet on Deep Green.png",
-    alt: "Whole almonds, cashews, walnuts, and pistachios in wooden bowls",
+    primarySrc: "/images/Rustic Nut Quartet on Deep Green.png",
+    primaryAlt: "Whole almonds, cashews, walnuts, and pistachios in wooden bowls",
+    alternateSrc: "/images/Kedarnath HS Dry Fruit Collection copy.png",
+    alternateAlt:
+      "Kedarnath HS glass jars of almonds, cashews, walnuts, and pistachios",
   },
 ] as const;
 
@@ -51,141 +77,96 @@ export function GhaniProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative overflow-hidden border-t border-forest/10 bg-white text-forest py-9 sm:py-12 lg:py-14 px-5 sm:px-8 lg:px-10 scroll-mt-20 sm:scroll-mt-24"
+      className="relative overflow-x-clip border-t border-forest/10 bg-ivory text-forest scroll-mt-20 sm:scroll-mt-24"
     >
-      <div className="mx-auto max-w-7xl">
-        {/* Editorial 16:9 Wooden Lakdi Ghani Campaign Photograph */}
-        <div className="mb-6 sm:mb-8 relative w-full aspect-[16/9] overflow-hidden border border-forest/15 bg-forest-deep">
-          <Image
-            src="/images/kedarnath-ghani-campaign.webp"
-            alt="Traditional wooden Lakdi Ghani cold-press machine extracting golden groundnut oil into a glass bowl beside wooden bowls of groundnuts and sesame seeds"
-            fill
-            quality={95}
-            sizes="(max-width: 768px) 100vw, (max-width: 1536px) 1280px, 1440px"
-            className="object-cover object-center"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Editorial Intro + Large Sunflower Botanical Composition */}
-          <div className="lg:col-span-5">
-            <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-gold-muted">
-              From Seed to Bottle
-            </p>
-            <h2
-              id="process-heading"
-              className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-[1.12] text-forest"
-            >
-              Unhurried Cold-Press Craft
-            </h2>
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-forest/75">
-              Every batch follows a disciplined four-stage preparation—from
-              clean seed sorting and rotary wooden-pestle pressing to natural
-              settling and glass bottling.
-            </p>
-
-            <div className="mt-6">
-              <Link
-                href="#products"
-                className="inline-flex items-center justify-center gap-2 border border-forest/30 px-7 py-3.5 text-xs sm:text-[13px] font-medium tracking-[0.14em] uppercase text-forest hover:bg-forest hover:text-ivory transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+      {/* Part 1: Corporate Editorial Opening */}
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left: Restrained Hierarchy + Compact Pressing-Method Strip */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <h2
+                id="process-heading"
+                className="font-serif font-medium text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.12] tracking-[-0.015em] text-forest max-w-[16ch]"
               >
-                Explore Collection
-              </Link>
+                Unhurried Cold-Press Craft
+              </h2>
+
+              <p className="mt-4 text-sm sm:text-[15px] leading-[1.7] text-forest/75 max-w-[44ch]">
+                Every batch follows a disciplined four-stage preparation—from
+                clean seed sorting and rotary wooden-pestle pressing to natural
+                settling and protective glass bottling.
+              </p>
+
+              <div className="mt-6">
+                <Link
+                  href="#products"
+                  className="inline-flex items-center gap-2 border border-forest/30 px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase text-forest hover:bg-forest hover:text-ivory transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+                >
+                  Explore Collection
+                </Link>
+              </div>
             </div>
 
-            {/* Large Sunflower & Framing Botanical Branches */}
-            <div className="relative mt-8 lg:mt-10 flex items-center justify-center py-4 sm:py-6">
-              {/* Upper-left subtle framing branch */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none select-none hidden sm:block absolute -top-2 left-4 lg:-left-2 w-32 lg:w-44 opacity-80 -rotate-12 z-0"
-              >
-                <Image
-                  src="/images/Glossy Green Floral Corner Branch.png"
-                  alt=""
-                  width={1200}
-                  height={900}
-                  sizes="(max-width: 1024px) 128px, 176px"
-                  className="w-full h-auto object-contain"
-                />
-              </div>
+            {/* Compact Pressing-Method Information Strip */}
+            <dl className="mt-8 pt-6 border-t border-forest/15 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5">
+              {PRESSING_DETAILS.map((item) => (
+                <div key={item.label}>
+                  <dt className="text-[11px] font-medium tracking-[0.12em] uppercase text-forest/55">
+                    {item.label}
+                  </dt>
+                  <dd className="mt-1 text-[13px] font-medium leading-snug text-forest">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
-              {/* Lower-right subtle framing branch */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none select-none hidden sm:block absolute -bottom-2 right-4 lg:-right-2 w-28 lg:w-40 opacity-75 rotate-[165deg] z-0"
-              >
-                <Image
-                  src="/images/Glossy Green Floral Corner Branch.png"
-                  alt=""
-                  width={1200}
-                  height={900}
-                  sizes="(max-width: 1024px) 112px, 160px"
-                  className="w-full h-auto object-contain"
-                />
-              </div>
-
-              <ScrollSunflower
-                sectionId="process"
-                className="relative z-10 w-44 sm:w-56 lg:w-[340px] xl:w-[390px]"
+          {/* Right: Dominant 16:10 Lakdi Ghani Campaign Photograph */}
+          <div className="lg:col-span-7">
+            <div className="relative w-full aspect-[16/10] overflow-hidden bg-forest-deep">
+              <Image
+                src="/images/kedarnath-ghani-campaign.webp"
+                alt="Traditional wooden Lakdi Ghani cold-press machine extracting golden groundnut oil into a glass bowl beside wooden bowls of groundnuts and sesame seeds"
+                fill
+                quality={95}
+                sizes="(max-width: 1024px) 100vw, 800px"
+                className="object-cover object-center"
               />
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Right Column: 4 Process Stages + Compact Ingredient Sourcing Mini-Grid */}
-          <div className="lg:col-span-7">
-            <div className="divide-y divide-forest/15 border-y border-forest/15">
-              {PROCESS_STAGES.map((item) => (
-                <div
-                  key={item.step}
-                  className="py-3.5 sm:py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline"
-                >
-                  <span className="sm:col-span-2 font-serif text-2xl text-gold-muted">
-                    {item.step}
-                  </span>
-                  <div className="sm:col-span-10">
-                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-forest">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-forest/75">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+      {/* Part 2: Full-Width Four-Stage Process with Bottom-to-Top Reveal */}
+      <GhaniStageRail stages={PROCESS_STAGES} />
 
-            {/* Ingredient Sourcing Mini-Grid Immediately Below Stage 04 */}
-            <div
-              id="sourcing"
-              className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6"
-            >
-              {SOURCING_NOTES.map((item) => (
-                <div key={item.title} className="flex flex-col gap-3">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border border-forest/15 bg-forest-deep">
-                    <Image
-                      src={item.image}
-                      alt={item.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-medium tracking-[0.2em] uppercase text-gold-muted">
-                      Ingredient Sourcing
-                    </p>
-                    <h3 className="mt-1 font-serif text-lg sm:text-xl font-medium text-forest">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-forest/75">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
+      {/* Part 3: Balanced Two-Column Ingredient Sourcing */}
+      <div
+        id="sourcing"
+        className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20 scroll-mt-20 sm:scroll-mt-24"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 items-start">
+          {SOURCING_NOTES.map((item) => (
+            <div key={item.title} className="flex flex-col">
+              <IngredientWipeImage
+                primarySrc={item.primarySrc}
+                primaryAlt={item.primaryAlt}
+                alternateSrc={item.alternateSrc}
+                alternateAlt={item.alternateAlt}
+                sizes="(max-width: 768px) 100vw, 640px"
+              />
+              <div className="mt-5 pt-4 border-t border-forest/15">
+                <h3 className="font-serif text-2xl sm:text-[1.75rem] font-medium leading-[1.15] text-forest">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-[1.7] text-forest/75 max-w-[52ch]">
+                  {item.description}
+                </p>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

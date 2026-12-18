@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Info } from "lucide-react";
+import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 import {
   CATEGORY_ORDER,
   PRODUCTS,
@@ -32,6 +32,15 @@ const CATEGORY_NOTES: Record<ProductFilterId, string> = {
   "Snacks & Others":
     "Handcrafted millet laddus, biscuits, and wholesome family snacks.",
 };
+
+const SIGNATURE_IDS = new Set([
+  "groundnut-oil",
+  "coconut-oil",
+  "sunflower-oil",
+  "almonds",
+  "cashews",
+  "country-cow-ghee",
+]);
 
 function ProductCard({ product }: { product: Product }) {
   return (
@@ -112,6 +121,21 @@ function ProductCard({ product }: { product: Product }) {
 export function FeaturedProductsSection() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProductFilterId>("all");
+  const filmstripRef = useRef<HTMLDivElement | null>(null);
+
+  const signatureProducts = useMemo(
+    () =>
+      PRODUCTS.filter(
+        (p) => SIGNATURE_IDS.has(p.id) && p.imageStatus === "available" && p.image
+      ),
+    []
+  );
+
+  const scrollFilmstrip = (direction: -1 | 1) => {
+    const el = filmstripRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 260 });
+  };
 
   const filterItems = useMemo(() => {
     const items: { id: ProductFilterId; label: string; count: number }[] = [
@@ -246,8 +270,81 @@ export function FeaturedProductsSection() {
             </nav>
           </aside>
 
-          {/* Right Content Area: Active Category Bar + Dynamic Product Grid */}
+          {/* Right Content Area: Signature Filmstrip + Active Category Bar + Dynamic Product Grid */}
           <div className="flex-1 min-w-0 w-full">
+            {selectedCategory === "all" && signatureProducts.length > 0 ? (
+              <div className="mb-6 pb-5 border-b border-forest/15">
+                <div className="flex items-center justify-between gap-4 mb-3">
+                  <div>
+                    <p className="text-[10px] font-medium tracking-[0.22em] uppercase text-gold-muted">
+                      Signature Selections
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => scrollFilmstrip(-1)}
+                      aria-label="Scroll signature products left"
+                      className="inline-flex h-8 w-8 items-center justify-center border border-forest/20 text-forest hover:bg-forest hover:text-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollFilmstrip(1)}
+                      aria-label="Scroll signature products right"
+                      className="inline-flex h-8 w-8 items-center justify-center border border-forest/20 text-forest hover:bg-forest hover:text-ivory transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  ref={filmstripRef}
+                  tabIndex={0}
+                  aria-label="Signature products carousel"
+                  className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth motion-reduce:scroll-auto pb-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                >
+                  {signatureProducts.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => {
+                        window.dispatchEvent(
+                          new CustomEvent("kedarnath:select-product", {
+                            detail: item.name,
+                          })
+                        );
+                        document
+                          .getElementById("contact")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="group/film shrink-0 w-[200px] sm:w-[220px] snap-start text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
+                    >
+                      <div className="relative aspect-[4/3] w-full overflow-hidden border border-forest/15 bg-forest-deep">
+                        <Image
+                          src={item.image!}
+                          alt={`${item.name} — Kedarnath HS`}
+                          fill
+                          sizes="220px"
+                          className="object-cover transition-transform duration-500 motion-reduce:transition-none group-hover/film:scale-[1.03]"
+                        />
+                      </div>
+                      <p className="mt-2 font-serif text-base font-medium leading-snug text-forest group-hover/film:text-gold-muted transition-colors">
+                        {item.name}
+                      </p>
+                      {item.packaging ? (
+                        <p className="text-[10px] tracking-[0.14em] uppercase text-forest/55">
+                          {item.packaging}
+                        </p>
+                      ) : null}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 pb-3.5 mb-5 border-b border-forest/15">
               <div className="flex items-baseline gap-2.5">
                 <h3 className="font-serif text-xl sm:text-2xl font-medium text-forest">

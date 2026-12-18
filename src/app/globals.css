@@ -58,8 +58,14 @@
   .animate-water-ripple-a,
   .animate-water-ripple-b,
   .animate-water-sun,
-  .animate-collection-fade {
+  .animate-collection-fade,
+  .animate-ghani-reveal-a,
+  .animate-ghani-reveal-b {
     animation: none !important;
+    clip-path: inset(0 0 0 0) !important;
+  }
+  .ghani-wipe-layer {
+    transition: none !important;
   }
 }
 
@@ -287,4 +293,40 @@
 
 .animate-collection-fade {
   animation: collection-fade 0.25s ease-out;
+}
+
+@keyframes ghani-reveal-a {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ghani-reveal-b {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.animate-ghani-reveal-a {
+  animation: ghani-reveal-a 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ghani-reveal-b {
+  animation: ghani-reveal-b 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ghani-wipe-layer {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ghani-wipe-trigger:hover .ghani-wipe-layer,
+.ghani-wipe-trigger[data-revealed="true"] .ghani-wipe-layer {
+  clip-path: inset(0 0 0 0);
 }
