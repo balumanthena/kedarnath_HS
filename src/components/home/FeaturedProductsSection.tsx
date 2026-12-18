@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
+import { MaskedTextReveal } from "@/components/ui/MaskedTextReveal";
 import {
   CATEGORY_ORDER,
   PRODUCTS,
@@ -170,12 +171,12 @@ export function FeaturedProductsSection() {
             <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-gold-muted">
               The Kedarnath HS Collection
             </p>
-            <h2
+            <MaskedTextReveal
+              as="h2"
               id="products-heading"
+              lines={["A Better Kind of Everyday."]}
               className="mt-2 font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-medium leading-[1.08] tracking-[-0.01em] text-forest"
-            >
-              A Better Kind of Everyday.
-            </h2>
+            />
           </div>
           <div className="max-w-lg">
             <p className="text-xs sm:text-sm leading-relaxed text-forest/75">

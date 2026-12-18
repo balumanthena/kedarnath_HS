@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { MaskedTextReveal } from "@/components/ui/MaskedTextReveal";
 import { ScrollCornerBranch } from "./ScrollCornerBranch";
 
 export function OurStorySection() {
@@ -52,12 +53,12 @@ export function OurStorySection() {
           <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-gold-muted">
             Our Story
           </p>
-          <h2
+          <MaskedTextReveal
+            as="h2"
             id="our-story-heading"
+            lines={["Honest Pantry Staples,", "Rooted in Karimnagar"]}
             className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-[1.12] text-forest"
-          >
-            Honest Pantry Staples, Rooted in Karimnagar
-          </h2>
+          />
           <p className="mt-5 text-sm sm:text-base leading-relaxed text-forest/80">
             Kedarnath HS was built around a straightforward conviction: the
             cooking oils, dry fruits, and grains a household reaches for every

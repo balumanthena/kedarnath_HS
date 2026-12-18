@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GhaniStageRail, type GhaniStageItem } from "./GhaniStageRail";
 import { IngredientWipeImage } from "./IngredientWipeImage";
+import { MaskedTextReveal } from "@/components/ui/MaskedTextReveal";
 
 const PROCESS_STAGES: readonly GhaniStageItem[] = [
   {
@@ -85,12 +86,12 @@ export function GhaniProcessSection() {
           {/* Left: Restrained Hierarchy + Compact Pressing-Method Strip */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <h2
+              <MaskedTextReveal
+                as="h2"
                 id="process-heading"
-                className="font-serif font-medium text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.12] tracking-[-0.015em] text-forest max-w-[16ch]"
-              >
-                Unhurried Cold-Press Craft
-              </h2>
+                lines={["Unhurried", "Cold-Press Craft"]}
+                className="font-serif font-medium text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.12] tracking-[-0.015em] text-forest"
+              />
 
               <p className="mt-4 text-sm sm:text-[15px] leading-[1.7] text-forest/75 max-w-[44ch]">
                 Every batch follows a disciplined four-stage preparation—from
@@ -101,7 +102,7 @@ export function GhaniProcessSection() {
               <div className="mt-6">
                 <Link
                   href="#products"
-                  className="inline-flex items-center gap-2 border border-forest/30 px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase text-forest hover:bg-forest hover:text-ivory transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+                  className="motion-cta-slide inline-flex items-center gap-2 border border-forest/30 px-6 py-3 text-xs font-medium tracking-[0.14em] uppercase text-forest hover:bg-forest hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
                 >
                   Explore Collection
                 </Link>

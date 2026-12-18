@@ -95,9 +95,9 @@ export default function HomePage() {
       <Navbar />
       <main className="min-h-screen bg-forest-deep text-ivory">
         <HeroSection />
+        <GhaniProcessSection />
         <WhyChooseSection />
         <FeaturedProductsSection />
-        <GhaniProcessSection />
         <PurityQualitySection />
         <GiftingBulkSection />
         <OurStorySection />

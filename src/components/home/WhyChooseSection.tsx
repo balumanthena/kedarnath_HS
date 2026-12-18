@@ -38,7 +38,7 @@ export function WhyChooseSection() {
     <section
       id="why-kedarnath"
       aria-labelledby="why-kedarnath-heading"
-      className="relative w-full overflow-hidden bg-[#091710] text-ivory pt-8 sm:pt-12 scroll-mt-20 sm:scroll-mt-24"
+      className="relative w-full overflow-hidden bg-[#091710] text-ivory scroll-mt-20 sm:scroll-mt-24"
     >
       {/* Inline SVG clipPaths for exact organic curved boundaries */}
       <svg

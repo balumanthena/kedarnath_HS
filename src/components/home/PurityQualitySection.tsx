@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MaskedTextReveal } from "@/components/ui/MaskedTextReveal";
 
 const QUALITY_PRACTICES = [
   {
@@ -39,12 +40,12 @@ export function PurityQualitySection() {
           <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-gold-champagne">
             Purity &amp; Quality
           </p>
-          <h2
+          <MaskedTextReveal
+            as="h2"
             id="purity-heading"
+            lines={["Guided by Verifiable Care"]}
             className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-medium leading-[1.12] text-ivory"
-          >
-            Guided by Verifiable Care
-          </h2>
+          />
           <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-ivory/80">
             Every batch is shaped by practical, consistent standards—clean raw
             ingredients, gentle extraction, and protective packaging.
