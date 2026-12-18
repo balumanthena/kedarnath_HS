@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  html {
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #091710;
+    color: #F8F5EE;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+}
+
+@keyframes leaf-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-4px, -10px, 0) rotate(2.5deg);
+  }
+}
+
+.animate-leaf-float {
+  animation: leaf-float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-leaf-float,
+  .animate-cloud-slow,
+  .animate-cloud-medium,
+  .animate-bird-a,
+  .animate-bird-b,
+  .animate-bird-wing-up,
+  .animate-bird-wing-down,
+  .animate-bird-bob,
+  .animate-sun-shimmer,
+  .animate-waterfall-flow,
+  .animate-waterfall-mist,
+  .animate-water-ripple-a,
+  .animate-water-ripple-b,
+  .animate-water-sun,
+  .animate-collection-fade {
+    animation: none !important;
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  100% {
+    transform: translate3d(112%, 0, 0);
+  }
+}
+
+@keyframes bird-glide-a {
+  0% {
+    transform: translate3d(-8vw, 10px, 0) scale(0.92);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(52vw, -14px, 0) scale(1);
+    opacity: 0.85;
+  }
+  92% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(108vw, -4px, 0) scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes bird-glide-b {
+  0% {
+    transform: translate3d(106vw, -6px, 0) scaleX(-1) scale(0.85);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(48vw, 8px, 0) scaleX(-1) scale(0.95);
+    opacity: 0.82;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-10vw, -10px, 0) scaleX(-1) scale(0.82);
+    opacity: 0;
+  }
+}
+
+@keyframes bird-wing-up {
+  0%,
+  42%,
+  100% {
+    opacity: 1;
+  }
+  50%,
+  92% {
+    opacity: 0;
+  }
+}
+
+@keyframes bird-wing-down {
+  0%,
+  42%,
+  100% {
+    opacity: 0;
+  }
+  50%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes bird-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+@keyframes sun-shimmer {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.06);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift 68s linear infinite;
+}
+
+.animate-cloud-medium {
+  animation: cloud-drift 46s linear infinite;
+}
+
+.animate-bird-a {
+  animation: bird-glide-a 28s linear infinite;
+}
+
+.animate-bird-b {
+  animation: bird-glide-b 34s linear infinite;
+}
+
+.animate-bird-wing-up {
+  animation: bird-wing-up 0.9s ease-in-out infinite;
+}
+
+.animate-bird-wing-down {
+  animation: bird-wing-down 0.9s ease-in-out infinite;
+}
+
+.animate-bird-bob {
+  animation: bird-bob 0.9s ease-in-out infinite;
+}
+
+.animate-sun-shimmer {
+  animation: sun-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes waterfall-flow {
+  0% {
+    transform: translate3d(0, -14%, 0);
+    opacity: 0.2;
+  }
+  45% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, 18%, 0);
+    opacity: 0.15;
+  }
+}
+
+@keyframes waterfall-mist {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate3d(4px, -2px, 0) scaleY(1.12);
+    opacity: 0.55;
+  }
+}
+
+@keyframes water-ripple-a {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0, 0) scaleX(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(2%, 1px, 0) scaleX(1.03);
+    opacity: 0.65;
+  }
+}
+
+@keyframes water-ripple-b {
+  0%,
+  100% {
+    transform: translate3d(2%, 0, 0) scaleX(1.02);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-2%, -1px, 0) scaleX(0.98);
+    opacity: 0.25;
+  }
+}
+
+@keyframes water-sun {
+  0%,
+  100% {
+    transform: scaleX(0.96) translate3d(0, 0, 0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleX(1.06) translate3d(2px, 0, 0);
+    opacity: 0.72;
+  }
+}
+
+.animate-waterfall-flow {
+  animation: waterfall-flow 1.4s linear infinite;
+}
+
+.animate-waterfall-mist {
+  animation: waterfall-mist 3.2s ease-in-out infinite;
+}
+
+.animate-water-ripple-a {
+  animation: water-ripple-a 5.5s ease-in-out infinite;
+}
+
+.animate-water-ripple-b {
+  animation: water-ripple-b 7s ease-in-out infinite;
+}
+
+.animate-water-sun {
+  animation: water-sun 4.2s ease-in-out infinite;
+}
+
+@keyframes collection-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-collection-fade {
+  animation: collection-fade 0.25s ease-out;
+}
